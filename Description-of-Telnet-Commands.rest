@@ -38,35 +38,67 @@
 * COGNEX [=1.2.3.4]       Show/set Cognex IP address
     For example "Cognex 10.10.123.10" would set the address that the EtherMark or ProfiMark card will search for a cognex camera to be 10.10.123.10. This will occur on an as needed basis, and is only used if vision verification is turned on within the object model for EtherMark or ProfiMark.
 * ETHernet [auto|100|10]  Show/set Ethernet port settings
-
+    This command hard sets the Ethernet communication speed. "Ethernet 100" will set the Ethernet port to communicate at 100 Mbps, whereas "Ethernet 10" will set the Ethernet port to communicate at 10 Mbps. "Ethernet Auto" will allow the ethernet port to auto negotiate the speed of communication. The default setting is autonegotiation.
 * TRAnslate off|on        Disable/enable X Y Translate bounds check
+     This command allows you to turn on and off bounds checking on an X or Y translation. Bounds checking will determine whether an X or Y translation causes the mark to leave the viable marking window. With "Translate off" an error will not be populated when a bounds violation occurs.
 * LASEROKcheck off|on     Disable/enable pre-marking check of LASER_OK signal
+     This command turns on and off checking for the LASER_OK signal before a mark occurs. The LASER_OK signals that the laser is enabled and the shutter is open if the Laser Int to User In loopback connector that is supplied with the machine is installed. A Laser Int to User In loopback connector is supplied with every EtherMark enabled Laser Marker.
 * SIMULATE off|on    	  Disable/enable marker simulation mode
+     Simulate mode will cause the card to respond properly to each command send (if you send 100 to the marker command register, it will wait for a moment and send a 109, or for a 200 a response of 209.) This allows you to simulate handshaking without needing to fire the laser.
 * HWSTARTmark off|on      Disable/enable hardware start mark input
+     HWStartMark allows for the use of an external start mark signal. For a laser an External Start signal (on User In) will cause the EtherMark to Prepare and Mark (command 200). For a Dot Peen system the Green Start button (on the MC2000 T2 controller or on the pistol grip for portable devices) will cause EtherMark to Prepare and Mark (command 200).
 * HWMARKonly off|on       Disable/enable hardware mark only input
+      HWMarkOnly causes only the HWStartMark command to cause the laser or Dot Peen marker to mark.
 * COMCHECK [off|on]       Show/set PLC-Comm-Error check
+      This command turns on and off whether PLC connection state causes a 999 error. With ComCheck ON, a PLC disconnect (one missed packet) will cause a 999 error.
 * LOAdjob [n] [ms]        Show/Set Load-Job-File-Timeout [n=1,2,3] in ms
+      This command sets timeouts for different steps in T2 Job Loading
+      PAVEL
 * LECLoadfromusb [on|off] Show/set LecLoadFromUsb switch
+      LECLoadFromUSB On will cause the Laser to load job files from a connected, correctly formatted USB drive instead of the LEC card's flash memory.
 * EKGEnabled [on|off]     Show/set EkgEnabled controlling periodic EKG output
+      PAVEL
 * EKGPeriod [n]           Show/set EkgPeriod time [n] in seconds
+      PAVEL
 * EKG                     Show EKG diagnostic output
-* OUTput or O2T [p]       Dump o2t struct output from PLC - [page p=0-2]
-* INput or T2O	[p]       Dump t2o struct input to PLC - [page p=0-3]
+      PAVEL
+* OUTput or O2T [p]       Dump o2t struct output from PLC 
+      Entering this command will display the contents of the Output structure (for Example Laser_Outputs) to the telnet window.
+* INput or T2O	[p]       Dump t2o struct input to PLC
+      Entering this command will display the contents of the Input structure (for example Laser_Inputs) to the telnet window.
 * CVERsion                Query MC-2000 Firmware Version
+      This command will return the MC-2000's Firmware Version
 * CStatus                 Report MC-2000 Status
+      This command will return the current status of an MC-2000
 * CRESET                  Reset MC-2000 System
+      This command will reset a connected MC-2000
 * CRES                    Reset MC-2000 comm stats
+      This command will reset the communication statistics of an MC-2000
 * COMPORT [off|on]        Show/set MC-2000 serial com port enable
+      This command will allow you to turn on and off EtherMark control over the Com Port. With this command turned off, the serial port on the back of the MC2000 will function as if Ethermark is not installed.
 * Com                     MC-2000 comm stats
+      This command will display the MC-2000's communication statistics
 * CTEST [n]               Run Auto MC-2000 Comm Test, for n cycles
+      This command is for internal use
 * CSTART                  MC-2000 Start marking
+      This command sends a start mark signal to the job currently running for an MC-2000
 * CAbort                  MC-2000 Abort marking
+      This command sends an abort signal to the job currently running for an MC-2000
 * CJob filename           MC-2000 Load job file <filename>
+      This command loads a specified Job File on an MC-2000. For example "CJob TEST1234.TXT" would command the loading of TEST1234.TXT
 * CExists filename        MC-2000 Check file <filename> exists
+      This command will check whether a specified job file exists on the MC-2000 controller.
 * CNew                    MC-2000 New job file
+      This command will create a new job file
 * CLine line# text        MC-2000 Set custom text <text> on line <line#>
+      This command sets text to a defined line number on a MC-2000 T2 controller.
 * CTRanslate X Y [S]      MC-2000 translate job to <X> <Y>, <S>=1 simulate
+      This command manually translates a job in the X and Y direction.
 * LED n x                 Set LED n (1..4) on (x=1) or off (x=0)
+      This command is for internal use
 * PLC n                   Execute PLC command n (100, 200, etc.)
+      This command allows for the manual supplication of PLC command numbers
 * TIME hh:mm[:ss]         Set time
+      This command sets machine time
 * CLEAR                   Clear reset accumulator
+      This command clears the reset accumulator
