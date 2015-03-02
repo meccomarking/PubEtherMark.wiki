@@ -1,0 +1,7 @@
+There is one general return code within EtherMark to indicate that the system is in error. An error will be presented as a code 999 in the “Marker State” register within the Laser Outputs. You can get an ASCII descriptor of the cause of the error in the “Marker Error Description” register, also contained within the Laser Outputs register. For each error state there is an associated return code that is listed within the “Marker Error Code” register in the output organization. A value of 0 in this register will indicate that there is no error reported.
+
+Since EtherMark is established as a state machine based system, if the system hits an error, it will stop processing at that time and wait for the error to be resolved.
+
+Recovery Process: If you do find that an error has occurred, which will be indicated by the code 999 in the “Marker State” register, you can clear this code by sending a 999 to the “Marker Command” register. Once the system receives the 999 command, it will send the “Marker State” register to 0, at which time you should also return the “Marker Command’ register to be 0.
+
+Keep in mind that this mechanism does not report the state of the laser machine, which has its own state machine and its own error outputs on the back of the system.
