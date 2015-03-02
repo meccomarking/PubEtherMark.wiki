@@ -1,1 +1,0 @@
-Welcome to Mecco's EtherMark Wiki. We hope to answer common questions and address issues on this page.
