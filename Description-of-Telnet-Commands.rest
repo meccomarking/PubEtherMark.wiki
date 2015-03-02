@@ -1,0 +1,72 @@
+* ECHO on|off     --        Set telnet echo on or off
+   Echo ON will repeat a character to the telnet window for each character you enter, sometimes providing results like "eecchhoo" instead of "echo"
+* QUIT            --        Quit monitor, exit telnet
+* VER             --        Show Version of currently running EtherMark or ProfiMark code
+* IP [=1.2.3.4]           Show/set IP Address
+   For Example, "IP 10.10.123.13" will set the EtherMark or ProfiMark card's IP Address to 10.10.123.13. It should be noted that a power cycle is required before IP Address changes take effect. Sending the command "IP" will show the current IP Address that the card is set to.
+* MASK [=1.2.3.4]         Show/set Ethernet Subnet Mask
+   For Example "MASK 255.255.255.0" will set the EtherMark or ProfiMark card's Ethernet Subnet mask to 255.255.255.0. It should be noted that a power cycle is required before the Subnet Mask changes take effect. Sending the command "MASK" will show the current Subnet Mask for the card.
+* GATEway [=1.2.3.4]      Show/set Ethernet Gateway
+   For Example "Gateway 10.10.123.1" will set the EtherMark or ProfiMark card's Gateway to 10.10.123.1. It should be noted that a power cycle is required before the gateway changes take effect. Sending the command "GATEway" will show the current Gateway Address of the device.
+* PROfinet [on|off]       Show/set Enable-ProfiNet switch
+   This switch turns communication via Profinet on or off. For example "Profinet On" will turn profinet communication On, whereas "Profinet off" will turn profinet communication off. It should be noted that a card can not communicate via Profinet and EtherNet/IP at the same time.
+* REBOOT                  Reboot Marker
+    This command restarts the communication card. 
+* STatus [reset]          Report system marker status [reset stats]
+    ??? Pavel can you fill in more here?
+* CONfig                  Show flash config
+    ??? Pavel can you fill in more here?
+* DEFaults                Set default flash config
+* LEVel 0..7              Log 0=off 1=Error 2=Warn 3=Info 4+=Debug
+    This command sets the level of verbosity of logging of EtherMark or ProfiMark activity. Logs are supplied either via the RS232/USB ports on the communication card, or via the telnet window if Logsink is activated.
+* LOGSERial on|off        Control Serial/USB Logging
+    With LOGSERial turned on, logging is supplied via the Serial and USB ports. Verbosity of this reporting can be controlled by the LEVel command.
+* LOGUDP on|off           Control UDP Logging
+    With LOGUDP turned on, logging is supplied via UDP. Verbosity of this reporting can be controlled by the LEVel command.
+* UDPAddress [=1.2.3.4]   Show/set UDP Log address
+    This command controls where UDP logs are supplied. For example "UDPAddress 10.10.2.34" would send UDP logs to 10.10.2.34.
+* LOGSINK [off]           Send log output to telnet window
+    With Logsink turned on (by sending the Logsink command through Telnet), logging is supplied directly to the Telnet window. Whenever loggable activity occurs it will be supplied directly to the telnet dialogue box.
+* SERIAL [=1234]          Show/set Serial Number
+    This command will display the current serial number of the controller.
+* LEC [=1.2.3.4]          Show/set LEC IP address
+    For example "LEC 10.10.123.10" will set the EtherMark or ProfiMark card to look for an LEC card at 10.10.123.10. This will only occur on an as needed basis (the LEC card won't be communicated to until a command is sent where communication is necessary. It should be noted that this is only required for a Laser device. T2 units do not have an LEC card. The LEC Card address is that which is listed within WinLase, and must be different than the address of the EtherMark card.
+* ONline                  Connect to LEC, acquire host mode
+    This command will send the EtherMark or ProfiMark card through the process of Acquiring Host Control of the LEC Card.
+* OFFline                 Release host mode, disconnect from LEC
+    This command will send the EtherMark or ProfiMark card through the process of Releasing Host Control of the LEC Card.
+* COGNEX [=1.2.3.4]       Show/set Cognex IP address
+    For example "Cognex 10.10.123.10" would set the address that the EtherMark or ProfiMark card will search for a cognex camera to be 10.10.123.10. This will occur on an as needed basis, and is only used if vision verification is turned on within the object model for EtherMark or ProfiMark.
+* ETHernet [auto|100|10]  Show/set Ethernet port settings
+
+* TRAnslate off|on        Disable/enable X Y Translate bounds check
+* LASEROKcheck off|on     Disable/enable pre-marking check of LASER_OK signal
+* SIMULATE off|on    	  Disable/enable marker simulation mode
+* HWSTARTmark off|on      Disable/enable hardware start mark input
+* HWMARKonly off|on       Disable/enable hardware mark only input
+* COMCHECK [off|on]       Show/set PLC-Comm-Error check
+* LOAdjob [n] [ms]        Show/Set Load-Job-File-Timeout [n=1,2,3] in ms
+* LECLoadfromusb [on|off] Show/set LecLoadFromUsb switch
+* EKGEnabled [on|off]     Show/set EkgEnabled controlling periodic EKG output
+* EKGPeriod [n]           Show/set EkgPeriod time [n] in seconds
+* EKG                     Show EKG diagnostic output
+* OUTput or O2T [p]       Dump o2t struct output from PLC - [page p=0-2]
+* INput or T2O	[p]       Dump t2o struct input to PLC - [page p=0-3]
+* CVERsion                Query MC-2000 Firmware Version
+* CStatus                 Report MC-2000 Status
+* CRESET                  Reset MC-2000 System
+* CRES                    Reset MC-2000 comm stats
+* COMPORT [off|on]        Show/set MC-2000 serial com port enable
+* Com                     MC-2000 comm stats
+* CTEST [n]               Run Auto MC-2000 Comm Test, for n cycles
+* CSTART                  MC-2000 Start marking
+* CAbort                  MC-2000 Abort marking
+* CJob filename           MC-2000 Load job file <filename>
+* CExists filename        MC-2000 Check file <filename> exists
+* CNew                    MC-2000 New job file
+* CLine line# text        MC-2000 Set custom text <text> on line <line#>
+* CTRanslate X Y [S]      MC-2000 translate job to <X> <Y>, <S>=1 simulate
+* LED n x                 Set LED n (1..4) on (x=1) or off (x=0)
+* PLC n                   Execute PLC command n (100, 200, etc.)
+* TIME hh:mm[:ss]         Set time
+* CLEAR                   Clear reset accumulator
