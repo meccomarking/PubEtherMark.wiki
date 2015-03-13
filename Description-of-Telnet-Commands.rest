@@ -12,8 +12,8 @@
    This switch turns communication via Profinet on or off. For example "Profinet On" will turn profinet communication On, whereas "Profinet off" will turn profinet communication off. It should be noted that a card can not communicate via Profinet and EtherNet/IP at the same time.
 * REBOOT                  Reboot Marker
     This command restarts the communication card. 
-* STatus [reset]          Report system marker status [reset stats]
-    ??? Pavel can you fill in more here?
+* "STatus":http://github.com [reset]          Report system marker status [reset stats]
+    This command returns information about the connection status of the marker to the PLC. Detailed information can be found at the Status description page.
 * CONfig                  Show flash config
     ??? Pavel can you fill in more here?
 * DEFaults                Set default flash config
